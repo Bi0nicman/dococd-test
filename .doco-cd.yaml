@@ -12,8 +12,6 @@ timeout: 120   # secondi concessi alla nuova versione per diventare healthy
 ---
 name: fe-alpha
 working_dir: deploy/fe-alpha
-force_image_pull: true
 ---
 name: fe-beta
 working_dir: deploy/fe-beta
-force_image_pull: true
