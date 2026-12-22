@@ -1,0 +1,56 @@
+# doco-cd gestisce sé stesso da questo file (opzione "self-updating").
+# Per aggiornarlo: cambia tag + digest dell'immagine, commit, push. Al poll successivo
+# doco-cd avvia la nuova versione, aspetta che sia healthy e rimuove la vecchia.
+# Per tornare indietro: git revert di quel commit.
+#
+# Vincoli (https://doco.cd/latest/Advanced/Self-Updating/):
+#  - nome del servizio "doco-cd" e "name: doco-cd" in .doco-cd.yaml devono restare così
+#  - niente container_name né porte host: servono per lo scambio senza downtime (scale_out)
+#  - un solo container, restart policy e healthcheck obbligatori
+#  - il nome del volume "data" non deve cambiare
+services:
+  doco-cd:
+    # Versione fissata con tag + digest: con "latest" doco-cd si aggiornerebbe da solo
+    # ogni volta che il tag si sposta, senza review.
+    # Lo stesso tag va in bootstrap/bootstrap.sh.
+    image: ghcr.io/kimdre/doco-cd:0.125.1@sha256:38198abbda1b55da7a7f37a7924b2ccdcc0583bd24466b7c2103ef6cd2ffc828
+    restart: unless-stopped
+
+    environment:
+      TZ: Europe/Rome
+      LOG_LEVEL: debug
+      SELF_UPDATE_ENABLED: "true"
+      SELF_UPDATE_STRATEGY: auto
+      # Polling: doco-cd controlla questo repo ogni 60s (non serve un endpoint pubblico).
+      # Il file sta in Git, quindi niente .env: l'URL è scritto qui.
+      POLL_CONFIG: |
+        - url: https://github.com/Bi0nicman/dococd-test.git
+          reference: main
+          interval: 60
+      # Solo se il repo GitOps è privato: togli il commento da queste due righe, dal blocco
+      # "secrets" del servizio e da quello in fondo. Il token NON va mai in questo file.
+      # GIT_ACCESS_TOKEN_FILE: /run/secrets/git_access_token
+      # GIT_AUTH_DOMAINS: "- domains: [github.com]"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+
+    # Decide se la nuova versione viene tenuta o se si torna alla precedente.
+    # Usa il comando /healthcheck già presente nell'immagine.
+    healthcheck:
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+    # secrets:
+    #   - git_access_token
+
+volumes:
+  data:
+
+# Percorso del file con il token sull'host (permessi 600).
+# secrets:
+#   git_access_token:
+#     file: /opt/doco-cd/git-access-token

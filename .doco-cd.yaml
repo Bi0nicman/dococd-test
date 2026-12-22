@@ -1,5 +1,15 @@
 # Configurazione letta da doco-cd ad ogni poll/webhook.
 # Un documento YAML (separato da ---) = uno stack Docker Compose.
+
+# doco-cd deploya sé stesso da questo repo (opzione self-updating).
+# "name" e il nome del servizio in deploy/doco-cd/compose.yaml devono coincidere
+# con il progetto/servizio creato dal bootstrap, altrimenti doco-cd non riconosce
+# lo stack come proprio. Non rinominarlo.
+name: doco-cd
+working_dir: deploy/doco-cd
+compose_files: [compose.yaml]
+timeout: 120   # secondi concessi alla nuova versione per diventare healthy
+---
 name: fe-alpha
 working_dir: deploy/fe-alpha
 force_image_pull: true
