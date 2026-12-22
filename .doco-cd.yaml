@@ -1,0 +1,9 @@
+# Configurazione letta da doco-cd ad ogni poll/webhook.
+# Un documento YAML (separato da ---) = uno stack Docker Compose.
+name: fe-alpha
+working_dir: deploy/fe-alpha
+force_image_pull: true
+---
+name: fe-beta
+working_dir: deploy/fe-beta
+force_image_pull: true

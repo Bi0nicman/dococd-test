@@ -1,0 +1,8 @@
+# Stato desiderato di fe-beta: l'immagine qui sotto viene aggiornata dalla CI
+# (job "promote") con il tag del commit appena buildato. doco-cd la applica.
+services:
+  web:
+    image: ghcr.io/CHANGE_ME/fe-beta:latest
+    ports:
+      - "8082:80"
+    restart: unless-stopped
