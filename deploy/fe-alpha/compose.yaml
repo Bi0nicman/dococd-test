@@ -1,5 +1,5 @@
 # Stato desiderato di fe-alpha: l'immagine qui sotto viene aggiornata dalla CI
-# (job "promote") con il tag del commit appena buildato. doco-cd la applica.
+# del repo fe-alpha (job "promote") con il tag del commit appena buildato. doco-cd la applica.
 services:
   web:
     image: ghcr.io/CHANGE_ME/fe-alpha:latest
