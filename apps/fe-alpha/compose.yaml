@@ -2,7 +2,7 @@
 # del repo fe-alpha (job "promote") con il tag del commit appena buildato. doco-cd la applica.
 services:
   web:
-    image: ghcr.io/bi0nicman/fe-alpha:latest
+    image: ghcr.io/bi0nicman/fe-alpha:b6f604dd2e869f36d845fc312b9fee375cac539e
     ports:
       - "8081:80"
     restart: unless-stopped
