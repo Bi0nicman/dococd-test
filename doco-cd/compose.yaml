@@ -16,7 +16,7 @@ services:
       POLL_CONFIG: |
         - url: https://github.com/Bi0nicman/dococd-test.git
           reference: main
-          interval: 300
+          interval: 60
       # Private repository: uncomment these two lines, the "secrets" lines below
       # and the top-level "secrets" block. See the Getting Started guide.
       # GIT_AUTH_DOMAINS lists the hosts that receive the token.
