@@ -14,7 +14,7 @@ services:
       SELF_UPDATE_ENABLED: "true"
       SELF_UPDATE_STRATEGY: auto
       POLL_CONFIG: |
-        - url: https://github.com/bi0nicman/dococd-test.git
+        - url: https://github.com/Bi0nicman/dococd-test.git
           reference: main
           interval: 300
       # Private repository: uncomment these two lines, the "secrets" lines below
