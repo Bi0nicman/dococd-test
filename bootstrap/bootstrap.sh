@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # Bootstrap una tantum: un container temporaneo clona questo repo, crea lo stack
-# "doco-cd" da deploy/doco-cd/compose.yaml (e gli altri stack di .doco-cd.yaml) ed esce.
+# "doco-cd" da doco-cd/compose.yaml (e gli altri stack di .doco-cd.yaml) ed esce.
 # Da lì in poi doco-cd gestisce sé stesso come qualsiasi altro stack.
 # Lancialo UNA volta per host, poi mai più.
 #
@@ -13,7 +13,7 @@ set -eu
 # Su Linux/macOS questa variabile non ha effetto.
 export MSYS_NO_PATHCONV=1
 
-# Stessa versione di deploy/doco-cd/compose.yaml.
+# Stessa versione di doco-cd/compose.yaml.
 IMAGE="ghcr.io/kimdre/doco-cd:0.125.1"
 # Deve coincidere con il volume "data" del progetto compose "doco-cd".
 DATA_VOLUME="doco-cd_data"
