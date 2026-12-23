@@ -11,7 +11,7 @@ compose_files: [compose.yaml]
 timeout: 120   # secondi concessi alla nuova versione per diventare healthy
 ---
 name: fe-alpha
-working_dir: deploy/fe-alpha
+working_dir: apps/fe-alpha
 ---
 name: fe-beta
-working_dir: deploy/fe-beta
+working_dir: apps/fe-beta
