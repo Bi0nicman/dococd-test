@@ -10,6 +10,7 @@ services:
     # Reach the API through a reverse proxy on this network.
 
     environment:
+      SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
       TZ: Europe/Berlin
       SELF_UPDATE_ENABLED: "true"
       SELF_UPDATE_STRATEGY: auto
@@ -26,7 +27,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - data:/data
-
+    
     # The health gate decides whether the new version is kept. Without a
     # healthcheck doco-cd falls back to running `doco-cd healthcheck` inside
     # the new container, which is slower and less precise.
@@ -43,6 +44,8 @@ volumes:
   data:
 
 # Path of the token file.
-# secrets:
+secrets:
+  sops_age_key:
+    file: /run/desktop/mnt/host/c/doco-cd/dococdtest_sops_age_key.txt
 #   git_access_token:
 #     file: /opt/doco-cd/git-access-token

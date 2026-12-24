@@ -6,3 +6,6 @@ services:
     ports:
       - "8081:80"
     restart: unless-stopped
+  app:
+   env_files:
+     - demo_secret.enc.env
