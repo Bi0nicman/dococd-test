@@ -14,7 +14,7 @@ set -eu
 export MSYS_NO_PATHCONV=1
 
 # Stessa versione di doco-cd/compose.yaml.
-IMAGE="ghcr.io/kimdre/doco-cd:0.125.1"
+IMAGE="ghcr.io/kimdre/doco-cd:v0.145.0"
 # Deve coincidere con il volume "data" del progetto compose "doco-cd".
 DATA_VOLUME="doco-cd_data"
 REPO_URL="${REPO_URL:-https://github.com/Bi0nicman/dococd-test.git}"
