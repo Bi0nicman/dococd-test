@@ -2,7 +2,7 @@
 # del repo fe-beta (job "promote") con il tag del commit appena buildato. doco-cd la applica.
 services:
   web:
-    image: ghcr.io/bi0nicman/fe-beta:eb7511bb9babfdca2d7837856b99da8a1b169365
+    image: ghcr.io/bi0nicman/fe-beta:eb55d26ddc6cef18383a2b2da2313bc1ea772e67
     ports:
       - "8082:80"
     restart: unless-stopped
