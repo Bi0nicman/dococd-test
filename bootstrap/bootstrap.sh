@@ -30,6 +30,7 @@ docker run --rm \
   -e GIT_ACCESS_TOKEN="${GIT_ACCESS_TOKEN:-}" \
   -e GIT_AUTH_DOMAINS="$GIT_AUTH_DOMAINS" \
   -e GIT_AUTH_ALLOW_ANY_HOST="${GIT_AUTH_ALLOW_ANY_HOST:-false}" \
+  -e SOPS_AGE_KEY="${SOPS_AGE_KEY:-}" \
   -e POLL_CONFIG="- url: $REPO_URL
   reference: main" \
   "$IMAGE" apply-self --bootstrap

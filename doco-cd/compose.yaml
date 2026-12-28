@@ -4,7 +4,8 @@ services:
     # A moving tag like "latest" turns every restart into an unreviewed upgrade.
     image: ghcr.io/kimdre/doco-cd:v0.145.0@sha256:38198abbda1b55da7a7f37a7924b2ccdcc0583bd24466b7c2103ef6cd2ffc828
     restart: unless-stopped
-
+    secrets:
+      - sops_age_key
     # No container_name or host ports lets auto use scale_out for a
     # zero-downtime handover. If either is required, auto uses applier instead.
     # Reach the API through a reverse proxy on this network.
@@ -46,6 +47,6 @@ volumes:
 # Path of the token file.
 secrets:
   sops_age_key:
-    file: /run/desktop/mnt/host/c/doco-cd/dococdtest_sops_age_key.txt
+    file: /home/morgul/.config/sops/age/dococdtest_sops_age_key.txt
 #   git_access_token:
 #     file: /opt/doco-cd/git-access-token
