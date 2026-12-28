@@ -4,7 +4,7 @@ services:
   web:
     image: ghcr.io/bi0nicman/fe-alpha:db4e8ecec90502cafb73fd01b9f54c19a6039e69
     ports:
-      - "8081:80"
+      - "8083:80"
     restart: unless-stopped
     env_file:
       - demo_secret.enc.env
