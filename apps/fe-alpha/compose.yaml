@@ -6,5 +6,5 @@ services:
     ports:
       - "8081:80"
     restart: unless-stopped
-    env_files:
+    env_file:
       - demo_secret.enc.env
